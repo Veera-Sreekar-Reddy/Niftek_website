@@ -8,8 +8,8 @@ import { useOutsideClick } from '@/hooks/use-outside-click';
 
 const aiProductLinks = [
   {
-    href: '/what-we-do/ai-products/learning-coach',
-    name: 'AI Learning Coach',
+    href: '/what-we-do/ai-products/ai-learning-buddy',
+    name: 'AI Learning Buddy',
     description: 'K-12, higher education & workforce learning',
   },
   {
@@ -54,6 +54,7 @@ const whatWeDoLinks = [
   { href: '/what-we-do/ai-products', label: 'AI Products', children: aiProductLinks },
   { href: '/what-we-do/ai-platform', label: 'AI Platform', children: aiPlatformLinks },
   { href: '/what-we-do/ai-solutions', label: 'AI Solutions', children: aiSolutionLinks },
+  { href: '/what-we-do/ai-products/glp-1-access-and-affordability', label: 'GLP-1 Access and Affordability' },
   { href: '/services', label: 'Services' },
 ];
 
@@ -244,7 +245,7 @@ export default function Navbar() {
               <div
                 className={`${
                   isWhatWeDoOpen ? 'block' : 'hidden'
-                } absolute left-0 mt-1 w-48 bg-white rounded-lg shadow-lg border border-niftek-light z-50 lg:mt-0`}
+                } absolute left-0 mt-1 w-72 bg-white rounded-lg shadow-lg border border-niftek-light z-50 lg:mt-0`}
               >
                 <ul className="py-2">
                   {whatWeDoLinks.map((item) =>
@@ -284,8 +285,8 @@ export default function Navbar() {
                           ))}
                         </ul>
 
-                        <div className="absolute left-full top-0 z-50 -ml-1 hidden pl-2 lg:group-hover/flyout:block">
-                          <div className="w-72 rounded-lg border border-niftek-light bg-white py-2 shadow-lg">
+                        <div className="absolute right-full top-0 z-50 -mr-1 hidden pr-2 lg:group-hover/flyout:block">
+                          <div className="w-80 rounded-lg border border-niftek-light bg-white py-2 shadow-lg">
                             <ul>
                               {item.children.map((child) => (
                                 <li key={child.href}>

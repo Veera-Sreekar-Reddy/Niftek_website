@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+import RequestDemoSection from '@/components/RequestDemoSection';
 import { getWhatWeDoPage, whatWeDoPages } from '@/lib/whatWeDoData';
 
 type Props = { params: { slug: string } };
@@ -85,6 +86,7 @@ export default function WhatWeDoPage({ params }: Props) {
             </Link>
           ))}
       </div>
+      <RequestDemoSection interest={page.title} />
     </div>
   );
 }

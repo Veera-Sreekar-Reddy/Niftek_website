@@ -39,11 +39,11 @@ export default function BackToTop() {
           exit={{ opacity: 0, scale: 0.8, y: 20 }}
           transition={{ duration: 0.3 }}
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-50 p-4 bg-niftek-medium hover:bg-niftek-dark text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-niftek-medium focus:ring-offset-2"
+          className="fixed bottom-4 right-3 z-50 rounded-full bg-niftek-medium p-3 text-white shadow-lg transition-all duration-300 hover:bg-niftek-dark hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-niftek-medium focus:ring-offset-2 sm:bottom-8 sm:right-8 sm:p-4"
           aria-label="Back to top"
         >
           <svg
-            className="w-6 h-6"
+            className="h-5 w-5 sm:h-6 sm:w-6"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"

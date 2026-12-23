@@ -14,14 +14,15 @@ export const whatWeDoPages: WhatWeDoPage[] = [
     slug: 'ai-products',
     title: 'AI Products',
     description:
-      'AI products for learning, student guidance, and advisor workflows across K-12, higher education, and the workforce.',
+      'AI products for learning, student guidance, advisor workflows, and GLP-1 access and affordability.',
     paragraphs: [
-      'Niftek builds AI products that support learners and the people who guide them. Each product is aimed at a specific moment in education or workforce learning.',
+      'Niftek builds AI products that support learners, the people who guide them, and people navigating GLP-1 treatment costs and coverage.',
     ],
     points: [
-      'AI Learning Coach — K-12, higher education, and workforce learning',
+      'AI Learning Buddy — K-12, higher education, and workforce learning',
       'AI Student Advisor — student-facing guidance for higher education',
       'Advisor Copilot — AI preparation and workflow support for advisors',
+      'GLP-1 Access and Affordability — medication affordability and insurance support',
     ],
   },
   {

@@ -1,12 +1,5 @@
-import type { Metadata } from 'next';
-import DeliveryMethodPage from '@/components/DeliveryMethodPage';
+import { redirect } from 'next/navigation';
 
-export const metadata: Metadata = {
-  title: 'How We Deliver | Niftek',
-  description:
-    'A practical sequence from outcome discovery to controlled production—designed to prove value early while keeping architecture, security, and governance visible from the beginning.',
-};
-
-export default function LearningCoachDeliveryPage() {
-  return <DeliveryMethodPage />;
+export default function LearningCoachDeliveryRedirectPage() {
+  redirect('/what-we-do/ai-products/ai-learning-buddy/delivery');
 }

@@ -1,21 +1,37 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import {
+  isWhatWeDoInterest,
+  whatWeDoInterestGroups,
+} from '@/lib/whatWeDoInterests';
+
+const emptyForm = {
+  firstName: '',
+  lastName: '',
+  mobile: '',
+  email: '',
+  interest: '',
+  message: '',
+};
 
 export default function ContactPage() {
-  const [formData, setFormData] = useState({
-    firstName: '',
-    lastName: '',
-    mobile: '',
-    email: '',
-    message: '',
-  });
+  const [formData, setFormData] = useState(emptyForm);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  useEffect(() => {
+    const interest = new URLSearchParams(window.location.search).get('interest');
+    if (interest && isWhatWeDoInterest(interest)) {
+      setFormData((prev) => ({ ...prev, interest }));
+    }
+  }, []);
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
     const { name, value } = e.target;
     setFormData(prev => ({
       ...prev,
@@ -44,13 +60,7 @@ export default function ContactPage() {
       }
 
       setSubmitStatus('success');
-      setFormData({
-        firstName: '',
-        lastName: '',
-        mobile: '',
-        email: '',
-        message: '',
-      });
+      setFormData(emptyForm);
     } catch (error) {
       console.error('Form submission error:', error);
       setSubmitStatus('error');
@@ -241,6 +251,30 @@ export default function ContactPage() {
                     className="w-full px-4 py-2.5 border border-niftek-light rounded-lg focus:outline-none focus:ring-2 focus:ring-niftek-medium focus:border-transparent text-niftek-dark placeholder:text-niftek-dark/40"
                     placeholder="example@mail.com"
                   />
+                </div>
+
+                <div>
+                  <label htmlFor="interest" className="block text-sm font-medium text-niftek-dark mb-2">
+                    Select a product or service
+                  </label>
+                  <select
+                    id="interest"
+                    name="interest"
+                    value={formData.interest}
+                    onChange={handleChange}
+                    className="w-full px-4 py-2.5 border border-niftek-light rounded-lg focus:outline-none focus:ring-2 focus:ring-niftek-medium focus:border-transparent text-niftek-dark bg-white"
+                  >
+                    <option value="">Select a product or service</option>
+                    {whatWeDoInterestGroups.map((group) => (
+                      <optgroup key={group.label} label={group.label}>
+                        {group.options.map((option) => (
+                          <option key={option} value={option}>
+                            {option}
+                          </option>
+                        ))}
+                      </optgroup>
+                    ))}
+                  </select>
                 </div>
 
                 <div>

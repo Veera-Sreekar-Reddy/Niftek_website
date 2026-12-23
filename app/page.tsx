@@ -3,6 +3,7 @@ import WhatWeBuildSection from '@/components/WhatWeBuildSection'
 import ScrollRevealSection from '@/components/ScrollRevealSection'
 import DeliveryProcessSection from '@/components/DeliveryProcessSection'
 import LandingServicesOverviewSection from '@/components/LandingServicesOverviewSection'
+import RequestDemoSection from '@/components/RequestDemoSection'
 
 export default function Home() {
   return (
@@ -19,6 +20,8 @@ export default function Home() {
 
       {/* Delivery process */}
       <DeliveryProcessSection />
+
+      <RequestDemoSection />
 
     </div>
   )

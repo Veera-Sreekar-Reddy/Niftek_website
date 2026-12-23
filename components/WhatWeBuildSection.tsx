@@ -28,7 +28,7 @@ const offerings = [
     title: 'Education AI Products',
     body: 'Student-facing and advisor-facing AI experiences for personalized learning, academic guidance, and advising productivity.',
     cta: 'Explore products',
-    href: '/what-we-do/ai-products/learning-coach',
+    href: '/what-we-do/ai-products/ai-learning-buddy',
   },
   {
     label: 'AI Platform',

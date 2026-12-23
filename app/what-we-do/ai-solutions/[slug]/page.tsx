@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import AgenticAiSolutionsPage from '@/components/AgenticAiSolutionsPage';
 import CrossToolWorkflowPage from '@/components/CrossToolWorkflowPage';
 import AiProductEngineeringPage from '@/components/AiProductEngineeringPage';
+import RequestDemoSection from '@/components/RequestDemoSection';
 
 const solutionItems = [
   {
@@ -54,15 +55,30 @@ export default function AiSolutionItemPage({ params }: Props) {
   }
 
   if (item.slug === 'agentic-ai-solutions') {
-    return <AgenticAiSolutionsPage />;
+    return (
+      <>
+        <AgenticAiSolutionsPage />
+        <RequestDemoSection interest={item.name} />
+      </>
+    );
   }
 
   if (item.slug === 'cross-tool-workflow-automation') {
-    return <CrossToolWorkflowPage />;
+    return (
+      <>
+        <CrossToolWorkflowPage />
+        <RequestDemoSection interest={item.name} />
+      </>
+    );
   }
 
   if (item.slug === 'ai-product-engineering') {
-    return <AiProductEngineeringPage />;
+    return (
+      <>
+        <AiProductEngineeringPage />
+        <RequestDemoSection interest={item.name} />
+      </>
+    );
   }
 
   return (
@@ -94,6 +110,7 @@ export default function AiSolutionItemPage({ params }: Props) {
         <p className="text-xl font-medium text-niftek-medium">{item.description}</p>
         <p className="mt-6 text-lg leading-relaxed text-niftek-dark/85">{item.summary}</p>
       </div>
+      <RequestDemoSection interest={item.name} />
     </div>
   );
 }

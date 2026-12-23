@@ -80,7 +80,7 @@ export default function LearningCoachPage() {
         <div className="mx-auto max-w-6xl">
           <Eyebrow>AI Product</Eyebrow>
           <h1 className="max-w-3xl text-5xl font-bold tracking-tight text-[#12352c] sm:text-6xl">
-            AI Learning Coach
+            AI Learning Buddy
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#5d6b66]">
             A multi-agent learning companion that turns approved course content, learner goals,
@@ -95,7 +95,7 @@ export default function LearningCoachPage() {
               Discuss Your Use Case
             </Link>
             <Link
-              href="/what-we-do/ai-products/learning-coach/delivery"
+              href="/what-we-do/ai-products/ai-learning-buddy/delivery"
               className="inline-flex items-center rounded-full border border-[#8fb8ae] bg-transparent px-5 py-2.5 text-sm font-semibold text-[#1b4d42] transition-colors hover:bg-white/70"
             >
               See Delivery Method
@@ -113,7 +113,7 @@ export default function LearningCoachPage() {
             </h2>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-[#4e5c58]">
               K-12 schools, universities, online programs, executive education, and workforce
-              learning teams can use the Learning Coach to provide structured guidance while
+              learning teams can use the Learning Buddy to provide structured guidance while
               keeping approved content and oversight at the center.
             </p>
             <ul className="mt-8 space-y-5">

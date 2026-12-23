@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import DealNegotiationPage from '@/components/DealNegotiationPage';
+import RequestDemoSection from '@/components/RequestDemoSection';
 
 const platformItems = [
   {
@@ -38,7 +39,12 @@ export default function AiPlatformItemPage({ params }: Props) {
   }
 
   if (item.slug === 'autonomous-deal-negotiation') {
-    return <DealNegotiationPage />;
+    return (
+      <>
+        <DealNegotiationPage />
+        <RequestDemoSection interest={item.name} />
+      </>
+    );
   }
 
   return (
@@ -70,6 +76,7 @@ export default function AiPlatformItemPage({ params }: Props) {
         <p className="text-xl font-medium text-niftek-medium">{item.description}</p>
         <p className="mt-6 text-lg leading-relaxed text-niftek-dark/85">{item.summary}</p>
       </div>
+      <RequestDemoSection interest={item.name} />
     </div>
   );
 }

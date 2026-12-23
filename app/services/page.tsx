@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import ExpandableServiceCard from '@/components/ui/expandable-service-card';
+import RequestDemoSection from '@/components/RequestDemoSection';
 import { services } from '@/lib/servicesData';
 
 const pageServices = services.filter((service) => service.title !== 'AI Services');
@@ -40,6 +41,7 @@ export default function ServicesPage() {
           <ExpandableServiceCard cards={pageServices} />
         </div>
       </div>
+      <RequestDemoSection interest="Services" />
     </div>
   );
 }

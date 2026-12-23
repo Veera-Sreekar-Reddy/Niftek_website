@@ -1,17 +1,34 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
+import { isWhatWeDoInterest } from '@/lib/whatWeDoInterests';
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
+
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
 
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { firstName, lastName, mobile, email, message } = body;
+    const { firstName, lastName, mobile, email, interest, message } = body;
+    const selectedInterest = typeof interest === 'string' ? interest.trim() : '';
 
     // Validate required fields
     if (!firstName || !lastName || !mobile || !email || !message) {
       return NextResponse.json(
         { error: 'All fields are required' },
+        { status: 400 }
+      );
+    }
+
+    if (selectedInterest && !isWhatWeDoInterest(selectedInterest)) {
+      return NextResponse.json(
+        { error: 'Please select a valid product or service' },
         { status: 400 }
       );
     }
@@ -29,7 +46,9 @@ export async function POST(request: NextRequest) {
     const { data, error } = await resend.emails.send({
       from: 'Contact Form <onboarding@resend.dev>', // Update this with your verified domain
       to: ['sreekarreddy299@gmail.com'],
-      subject: `New Contact Form Submission from ${firstName} ${lastName}`,
+      subject: selectedInterest
+        ? `New Contact Form Submission from ${firstName} ${lastName} — ${selectedInterest}`
+        : `New Contact Form Submission from ${firstName} ${lastName}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
           <h2 style="color: #2b6777; border-bottom: 2px solid #52ab98; padding-bottom: 10px;">
@@ -39,13 +58,14 @@ export async function POST(request: NextRequest) {
           <div style="background-color: #f2f2f2; padding: 20px; border-radius: 5px; margin-top: 20px;">
             <h3 style="color: #2b6777; margin-top: 0;">Contact Information</h3>
             
-            <p><strong>Name:</strong> ${firstName} ${lastName}</p>
-            <p><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>
-            <p><strong>Mobile:</strong> <a href="tel:${mobile}">${mobile}</a></p>
+            <p><strong>Name:</strong> ${escapeHtml(firstName)} ${escapeHtml(lastName)}</p>
+            <p><strong>Email:</strong> <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></p>
+            <p><strong>Mobile:</strong> <a href="tel:${escapeHtml(mobile)}">${escapeHtml(mobile)}</a></p>
+            <p><strong>Product or service:</strong> ${escapeHtml(selectedInterest || 'Not specified')}</p>
             
             <h3 style="color: #2b6777; margin-top: 20px;">Message</h3>
             <p style="background-color: white; padding: 15px; border-radius: 5px; border-left: 4px solid #52ab98;">
-              ${message.replace(/\n/g, '<br>')}
+              ${escapeHtml(message).replace(/\n/g, '<br>')}
             </p>
           </div>
           
@@ -61,6 +81,7 @@ Contact Information:
 Name: ${firstName} ${lastName}
 Email: ${email}
 Mobile: ${mobile}
+Product or service: ${selectedInterest || 'Not specified'}
 
 Message:
 ${message}

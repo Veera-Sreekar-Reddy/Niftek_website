@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import DeliveryMethodPage from '@/components/DeliveryMethodPage';
+import RequestDemoSection from '@/components/RequestDemoSection';
 
 export const metadata: Metadata = {
   title: 'How We Deliver | Niftek',
@@ -8,5 +9,10 @@ export const metadata: Metadata = {
 };
 
 export default function StudentAdvisorDeliveryPage() {
-  return <DeliveryMethodPage />;
+  return (
+    <>
+      <DeliveryMethodPage />
+      <RequestDemoSection interest="AI Student Advisor" />
+    </>
+  );
 }

@@ -4,6 +4,8 @@ import type { Metadata } from 'next';
 import LearningCoachPage from '@/components/LearningCoachPage';
 import StudentAdvisorPage from '@/components/StudentAdvisorPage';
 import AdvisorCopilotPage from '@/components/AdvisorCopilotPage';
+import Glp1AccessPage from '@/components/Glp1AccessPage';
+import RequestDemoSection from '@/components/RequestDemoSection';
 import { aiProducts, getAiProduct } from '@/lib/aiProductsData';
 
 type Props = { params: { slug: string } };
@@ -30,16 +32,40 @@ export default function AiProductPage({ params }: Props) {
     notFound();
   }
 
-  if (product.slug === 'learning-coach') {
-    return <LearningCoachPage />;
+  if (product.slug === 'ai-learning-buddy') {
+    return (
+      <>
+        <LearningCoachPage />
+        <RequestDemoSection interest={product.name} />
+      </>
+    );
   }
 
   if (product.slug === 'student-advisor') {
-    return <StudentAdvisorPage />;
+    return (
+      <>
+        <StudentAdvisorPage />
+        <RequestDemoSection interest={product.name} />
+      </>
+    );
   }
 
   if (product.slug === 'advisor-copilot') {
-    return <AdvisorCopilotPage />;
+    return (
+      <>
+        <AdvisorCopilotPage />
+        <RequestDemoSection interest={product.name} />
+      </>
+    );
+  }
+
+  if (product.slug === 'glp-1-access-and-affordability') {
+    return (
+      <>
+        <Glp1AccessPage />
+        <RequestDemoSection interest={product.name} />
+      </>
+    );
   }
 
   return (
@@ -71,6 +97,7 @@ export default function AiProductPage({ params }: Props) {
         <p className="text-xl font-medium text-niftek-medium">{product.description}</p>
         <p className="mt-6 text-lg leading-relaxed text-niftek-dark/85">{product.summary}</p>
       </div>
+      <RequestDemoSection interest={product.name} />
     </div>
   );
 }
